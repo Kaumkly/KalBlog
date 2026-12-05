@@ -1,0 +1,89 @@
+# Kal
+
+一个安静的个人博客。Next.js 16 + TypeScript + Tailwind CSS v4，内容为仓库内的 Markdown，构建期生成静态页面，可直接部署到 Vercel。
+
+## 本地开发
+
+```bash
+pnpm install
+pnpm dev
+```
+
+打开 <http://localhost:3000>。
+
+```bash
+pnpm build     # 生产构建
+pnpm start     # 本地运行生产构建
+pnpm typecheck # TypeScript 类型检查
+```
+
+## 写文章
+
+在 `content/posts/` 下新建 `.md` 文件，文件名就是 URL：
+
+```
+content/posts/my-post.md  ->  /posts/my-post
+```
+
+开头需要 frontmatter：
+
+```yaml
+---
+title: 文章标题
+date: 2026-12-04
+description: 一句话摘要，会显示在列表和搜索结果里。
+tags: [随笔, 代码]
+draft: false
+---
+
+正文从这里开始。
+```
+
+- 支持 GFM：表格、任务列表、脚注、删除线等。
+- 代码块在构建时用 Shiki 高亮，不引入运行时依赖。
+- `draft: true` 的文章不会出现在页面和搜索索引中。
+- 文章内的 `##` / `###` 标题会自动生成右侧目录。
+
+## 修改站点信息
+
+站点名、作者、签名、描述和站点 URL 都在 `lib/site.ts` 一处配置。
+
+关于页面的内容在 `content/about.md`。
+
+## 部署到 Vercel
+
+仓库地址：<https://github.com/Kaumkly/KalBlog>
+
+1. 在 Vercel 中 Import 该仓库，Framework Preset 会自动识别为 Next.js。
+2. Install Command 与 Build Command 保持默认即可，Vercel 会依据 `packageManager` 和 `pnpm-lock.yaml` 使用 pnpm。
+3. 项目已在 `package.json` 中声明 `engines.node >= 20.9`，无需环境变量即可完成首次部署。
+4. 绑定自定义域名后，建议设置 `NEXT_PUBLIC_SITE_URL`，让 canonical、sitemap 与 OG 图使用正式域名。
+
+可选环境变量：
+
+| 变量 | 作用 |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | 自定义站点地址，例如 `https://kal.example.com`。用于 canonical、sitemap 和 OG 图。 |
+
+未设置时会自动读取 `VERCEL_PROJECT_PRODUCTION_URL`，本地则回退到 `http://localhost:3000`。
+
+## 目录结构
+
+```
+app/                页面与路由
+  posts/[slug]/     文章页
+  tags/             标签页
+  archive/          归档
+  about/            关于
+  og/               社交分享图
+  search-index.json 搜索索引
+components/         页面组件
+content/
+  posts/            Markdown 文章
+  about.md          关于页内容
+lib/
+  site.ts           站点配置
+  posts.ts          文章读取与处理
+  markdown.ts       Markdown 渲染管线
+  og.ts             分享图元数据
+```
