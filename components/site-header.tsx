@@ -6,6 +6,7 @@ const navigation = [
   { href: "/", label: "文章" },
   { href: "/tags", label: "标签" },
   { href: "/archive", label: "归档" },
+  { href: "/friends", label: "友链" },
   { href: "/about", label: "关于" },
 ] as const;
 

@@ -28,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     {
+      url: `${site.url}/friends`,
+      lastModified: latest,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       url: `${site.url}/about`,
       lastModified: latest,
       changeFrequency: "yearly",

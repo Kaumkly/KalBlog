@@ -50,6 +50,21 @@ draft: false
 
 关于页面的内容在 `content/about.md`。
 
+## 友链
+
+友链数据在 `content/friends.ts`，按数组顺序展示：
+
+```ts
+{
+  name: "朋友的名字",              // 必填
+  url: "https://example.com",     // 必填，仅支持 http/https
+  description: "一句话介绍。",     // 可选
+  avatar: "https://.../a.png",    // 可选，支持完整 URL 或 /icon.jpg
+}
+```
+
+页面还包含「申请友链」和「本站信息」区块，邮箱读取 `lib/site.ts` 中的 `links.email`。
+
 ## 部署到 Vercel
 
 仓库地址：<https://github.com/Kaumkly/KalBlog>
@@ -74,6 +89,7 @@ app/                页面与路由
   posts/[slug]/     文章页
   tags/             标签页
   archive/          归档
+  friends/          友链
   about/            关于
   og/               社交分享图
   search-index.json 搜索索引
@@ -81,9 +97,11 @@ components/         页面组件
 content/
   posts/            Markdown 文章
   about.md          关于页内容
+  friends.ts        友链数据
 lib/
   site.ts           站点配置
   posts.ts          文章读取与处理
+  friends.ts        友链读取与校验
   markdown.ts       Markdown 渲染管线
   og.ts             分享图元数据
 ```
