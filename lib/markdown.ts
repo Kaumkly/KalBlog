@@ -5,6 +5,8 @@ import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
+import rehypeKatex from "rehype-katex";
+import remarkMath from "remark-math";
 import { unified } from "unified";
 
 export type TocHeading = {
@@ -68,7 +70,11 @@ export async function renderMarkdown(markdown: string): Promise<{
   const file = await unified()
     .use(remarkParse)
     .use(remarkGfm)
+    .use(remarkMath)
     .use(remarkRehype)
+    .use(rehypeKatex, {
+      strict: "ignore",
+    })
     .use(rehypeSlug)
     .use(collectHeadings(toc))
     .use(rehypeAutolinkHeadings, {
@@ -98,6 +104,8 @@ export function markdownToPlainText(markdown: string): string {
   return markdown
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/\$\$[\s\S]*?\$\$/g, " ")
+    .replace(/(?<!\\)\$[^$\n]+\$/g, " ")
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]+>/g, " ")

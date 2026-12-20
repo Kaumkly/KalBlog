@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { ogImage } from "@/lib/og";
 import { site } from "@/lib/site";
 
+import "katex/dist/katex.min.css";
 import "./globals.css";
 
 export const viewport: Viewport = {

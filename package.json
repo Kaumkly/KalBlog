@@ -28,7 +28,10 @@
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
-    "unified": "^11.0.0"
+    "unified": "^11.0.0",
+    "katex": "^0.16.x",
+    "rehype-katex": "^7.x",
+    "remark-math": "^6.x"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
