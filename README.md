@@ -44,6 +44,37 @@ draft: false
 - `draft: true` 的文章不会出现在页面和搜索索引中。
 - 文章内的 `##` / `###` 标题会自动生成右侧目录。
 
+## 写连载
+
+连载放在 `content/series/` 下，每个连载一个独立模块：
+
+```text
+content/series/
+  series.json
+  chapters/
+    01-foreword.md
+    10-memory.md
+    11-memory.md
+```
+
+`series.json`：
+
+```json
+{
+  "slug": "xiaokal-memoir",
+  "title": "小Kal 的回忆录",
+  "description": "从一个普通县城的小孩讲起。",
+  "status": "ongoing"
+}
+```
+
+- `slug` 决定访问路径：`/series/xiaokal-memoir`。
+- `status` 支持 `ongoing` / `completed`。
+- 章节文件名必须以数字序号开头，序号决定章节顺序，例如 `01-foreword.md`。
+- 章节 frontmatter 与普通文章一致，不需要填写连载信息；`draft: true` 的章节不会展示。
+
+也可以继续在 `content/series/<slug>/series.json` 下新增其他连载模块。
+
 ## 修改站点信息
 
 站点名、作者、签名、描述和站点 URL 都在 `lib/site.ts` 一处配置。

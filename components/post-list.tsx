@@ -2,13 +2,22 @@ import Link from "next/link";
 
 import type { PostMeta } from "@/lib/posts";
 
-export function PostList({ posts }: { posts: PostMeta[] }) {
+export type PostListItem = Pick<
+  PostMeta,
+  "slug" | "title" | "date" | "description"
+> & {
+  url?: string;
+  seriesTitle?: string;
+  chapterLabel?: string;
+};
+
+export function PostList({ posts }: { posts: PostListItem[] }) {
   return (
     <ul>
       {posts.map((post) => (
         <li key={post.slug} className="border-b border-line last:border-b-0">
           <Link
-            href={`/posts/${encodeURIComponent(post.slug)}`}
+            href={post.url ?? `/posts/${encodeURIComponent(post.slug)}`}
             className="group grid gap-1 py-5 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:gap-5"
           >
             <time
@@ -18,6 +27,12 @@ export function PostList({ posts }: { posts: PostMeta[] }) {
               {post.date.slice(5)}
             </time>
             <div className="min-w-0">
+              {post.seriesTitle && (
+                <p className="mb-1 text-[0.65rem] text-faint">
+                  {post.seriesTitle}
+                  {post.chapterLabel ? ` · ${post.chapterLabel}` : ""}
+                </p>
+              )}
               <h3 className="text-[1rem] font-medium leading-7 text-ink transition-colors group-hover:text-accent">
                 {post.title}
               </h3>

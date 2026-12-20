@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { PostList } from "@/components/post-list";
-import { getAllTags, getPostsByTag } from "@/lib/posts";
+import { getAllTags, getArticlesByTag } from "@/lib/articles";
 
 export const dynamicParams = false;
 
@@ -39,7 +39,7 @@ export default async function TagPage({
   params: Promise<{ tag: string }>;
 }) {
   const tag = decodeTag((await params).tag);
-  const posts = getPostsByTag(tag);
+  const posts = getArticlesByTag(tag);
 
   if (posts.length === 0) {
     notFound();

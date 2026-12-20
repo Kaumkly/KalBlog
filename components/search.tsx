@@ -33,6 +33,7 @@ export function Search() {
         { name: "title", weight: 0.5 },
         { name: "description", weight: 0.25 },
         { name: "tags", weight: 0.15 },
+        { name: "seriesTitle", weight: 0.1 },
         { name: "body", weight: 0.1 },
       ],
       threshold: 0.36,
@@ -128,7 +129,7 @@ export function Search() {
       if (target) {
         event.preventDefault();
         closeDialog();
-        router.push(`/posts/${encodeURIComponent(target.slug)}`);
+        router.push(target.url);
       }
     }
   };
@@ -214,16 +215,26 @@ export function Search() {
           {!loading &&
             results.map((document, index) => (
               <Link
-                key={document.slug}
-                href={`/posts/${encodeURIComponent(document.slug)}`}
+                key={document.url}
+                href={document.url}
                 onClick={closeDialog}
                 onMouseEnter={() => setActiveIndex(index)}
                 className={`flex items-baseline justify-between gap-4 rounded px-3 py-2.5 transition-colors ${
                   index === activeIndex ? "bg-surface" : ""
                 }`}
               >
-                <span className="min-w-0 truncate text-[0.88rem] text-ink">
-                  {document.title}
+                <span className="min-w-0">
+                  <span className="block truncate text-[0.88rem] text-ink">
+                    {document.title}
+                  </span>
+                  {document.seriesTitle && (
+                    <span className="mt-0.5 block truncate text-[0.65rem] text-faint">
+                      {document.seriesTitle}
+                      {document.chapterLabel
+                        ? ` · ${document.chapterLabel}`
+                        : ""}
+                    </span>
+                  )}
                 </span>
                 <span className="shrink-0 text-[0.68rem] tabular-nums text-faint">
                   {document.date}

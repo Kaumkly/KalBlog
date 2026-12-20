@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { PostList } from "@/components/post-list";
 import { ogImage } from "@/lib/og";
 import { getAllPosts, groupPostsByYear } from "@/lib/posts";
+import { getAllSeries, type SeriesStatus } from "@/lib/series";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,9 +17,15 @@ export const metadata: Metadata = {
   },
 };
 
+const statusLabels: Record<SeriesStatus, string> = {
+  ongoing: "连载中",
+  completed: "已完结",
+};
+
 export default function HomePage() {
   const posts = getAllPosts();
   const groups = groupPostsByYear(posts);
+  const seriesList = getAllSeries();
   const [firstLine, secondLine] = site.tagline.split(/(?<=\.)\s+/, 2);
 
   return (
@@ -36,6 +44,64 @@ export default function HomePage() {
           这里记录着她的想法、思考与情绪
         </p>
       </section>
+
+      {seriesList.length > 0 && (
+        <section className="pb-10">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-[0.7rem] tracking-[0.18em] text-faint">
+              连载
+            </h2>
+            <Link
+              href="/series"
+              className="text-[0.7rem] text-faint transition-colors hover:text-ink"
+            >
+              全部连载 →
+            </Link>
+          </div>
+          <ul className="mt-1">
+            {seriesList.map((series) => (
+              <li
+                key={series.slug}
+                className="border-b border-line last:border-b-0"
+              >
+                <div className="py-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <Link
+                      href={`/series/${encodeURIComponent(series.slug)}`}
+                      className="text-[1rem] font-medium leading-7 text-ink transition-colors hover:text-accent"
+                    >
+                      {series.title}
+                    </Link>
+                    <span className="shrink-0 text-[0.68rem] text-faint">
+                      {statusLabels[series.status]} · 共 {series.chapterCount} 章
+                    </span>
+                  </div>
+                  <p className="mt-1 line-clamp-2 text-[0.85rem] leading-6 text-muted">
+                    {series.description}
+                  </p>
+                  {series.latestChapter && (
+                    <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[0.7rem] text-faint">
+                      <span>最新章节</span>
+                      <Link
+                        href={`/series/${encodeURIComponent(series.slug)}/${encodeURIComponent(series.latestChapter.slug)}`}
+                        className="text-muted transition-colors hover:text-accent"
+                      >
+                        {series.latestChapter.title}
+                      </Link>
+                      <time
+                        dateTime={series.latestChapter.date}
+                        className="tabular-nums"
+                      >
+                        {series.latestChapter.date}
+                      </time>
+                    </div>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="pb-8">
         {groups.length === 0 ? (

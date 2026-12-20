@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { getAllTags } from "@/lib/articles";
 import { ogImage } from "@/lib/og";
-import { getAllTags } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "标签",

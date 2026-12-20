@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 
 import { PostList } from "@/components/post-list";
+import { getAllArticles } from "@/lib/articles";
 import { ogImage } from "@/lib/og";
-import { getAllPosts, groupPostsByYear } from "@/lib/posts";
+import { groupPostsByYear } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "归档",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ArchivePage() {
-  const groups = groupPostsByYear(getAllPosts());
+  const groups = groupPostsByYear(getAllArticles());
 
   return (
     <div className="mx-auto w-full max-w-[45rem] px-6 pt-12 sm:pt-16">
