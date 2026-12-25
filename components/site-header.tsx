@@ -4,6 +4,7 @@ import { Search } from "@/components/search";
 
 const navigation = [
   { href: "/", label: "文章" },
+  { href: "/moments", label: "动态" },
   { href: "/series", label: "连载" },
   { href: "/tags", label: "标签" },
   { href: "/archive", label: "归档" },

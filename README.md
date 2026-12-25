@@ -46,6 +46,39 @@ draft: false
 - `draft: true` 的文章不会出现在页面和搜索索引中。
 - 文章内的 `##` / `###` 标题会自动生成右侧目录。
 
+## 写动态
+
+动态写在 `content/feeds/feeds.md`，每条动态之间用单独一行的 `<!-- cut-line -->` 分隔：
+
+```markdown
+---
+date: 2026-12-25
+time: "21:30"
+tags: [日常]
+pinned: false
+draft: false
+---
+
+今天终于把动态功能写完了。
+
+<!-- cut-line -->
+
+---
+date: 2026-12-26
+time: "09:00"
+tags: [日常, 代码]
+---
+
+第二条动态。
+```
+
+- `date` 必填，`YYYY-MM-DD`。
+- `time` 可选，格式 `HH:mm`，需要加引号。
+- `tags` 可选。
+- `draft: true` 不会显示；`pinned: true` 会置顶。
+- 动态支持普通 Markdown、图片、代码块和 LaTeX 公式。
+- 站点页面地址为 `/moments`。
+
 ## 写连载
 
 连载放在 `content/series/` 下，每个连载一个独立模块：

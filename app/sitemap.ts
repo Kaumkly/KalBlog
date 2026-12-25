@@ -1,19 +1,22 @@
 import type { MetadataRoute } from "next";
 
 import { getAllTags } from "@/lib/articles";
+import { getAllMoments } from "@/lib/moments";
 import { getAllPosts } from "@/lib/posts";
 import { getAllSeries, getSeries } from "@/lib/series";
 import { site } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getAllPosts();
   const tags = getAllTags();
   const seriesList = getAllSeries();
+  const moments = await getAllMoments();
   const latest = [
     ...posts.map((post) => post.date),
     ...seriesList.flatMap((series) =>
       series.latestChapter ? [series.latestChapter.date] : [],
     ),
+    ...moments.map((moment) => moment.date),
   ]
     .sort()
     .at(-1);
@@ -24,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: latest,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${site.url}/moments`,
+      lastModified: moments[0]?.date ?? latest,
+      changeFrequency: "weekly",
+      priority: 0.7,
     },
     {
       url: `${site.url}/series`,

@@ -19,6 +19,7 @@ function resolveSiteUrl(): string {
 export const site = {
   name: "Kal",
   author: "Kal",
+  avatar: "/icon.jpg",
   authorUrl: "https://x.com/Kaumkly",
   tagline: "My love shines, dims, and flickers. Does that make me a star?",
   description: "Kal 的博客。这里记录着她的想法、思考与情绪。",

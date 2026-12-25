@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { MomentCard } from "@/components/moment-card";
 import { PostList } from "@/components/post-list";
+import { getAllMoments } from "@/lib/moments";
 import { ogImage } from "@/lib/og";
 import { getAllPosts, groupPostsByYear } from "@/lib/posts";
 import { getAllSeries, type SeriesStatus } from "@/lib/series";
@@ -22,14 +24,15 @@ const statusLabels: Record<SeriesStatus, string> = {
   completed: "已完结",
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const posts = getAllPosts();
   const groups = groupPostsByYear(posts);
   const seriesList = getAllSeries();
+  const moments = (await getAllMoments()).slice(0, 5);
   const [firstLine, secondLine] = site.tagline.split(/(?<=\.)\s+/, 2);
 
   return (
-    <div className="mx-auto w-full max-w-[45rem] px-6">
+    <div className="relative mx-auto w-full max-w-[45rem] px-6">
       <h1 className="sr-only">{site.name}</h1>
       <section className="pb-20 pt-16 sm:pt-20">
         <p className="max-w-[30rem] text-[1.3rem] leading-[1.85] tracking-[-0.01em] text-ink sm:text-[1.45rem]">
@@ -117,6 +120,33 @@ export default function HomePage() {
           ))
         )}
       </div>
+
+      {moments.length > 0 && (
+        <aside
+          aria-label="最新动态"
+          className="hidden xl:absolute xl:left-full xl:top-16 xl:ml-6 xl:block xl:w-56"
+        >
+          <div className="rounded-md border border-line bg-paper p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 className="text-[0.7rem] tracking-[0.18em] text-faint">
+                动态
+              </h2>
+              <Link
+                href="/moments"
+                className="text-[0.68rem] text-faint transition-colors hover:text-ink"
+              >
+                全部 →
+              </Link>
+            </div>
+
+            <div className="mt-4 space-y-4">
+              {moments.map((moment) => (
+                <MomentCard key={moment.slug} moment={moment} compact />
+              ))}
+            </div>
+          </div>
+        </aside>
+      )}
     </div>
   );
 }
